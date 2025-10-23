@@ -7,6 +7,6 @@ export class SearchFilterPipe implements PipeTransform {
 
   transform(list: any[], filterText: string): any 
   { return list ? list.filter(item => 
-    item.nomEvenement.toLowerCase().includes(filterText)) : []; }
+    item.nomMakeup.toLowerCase().includes(filterText)) : []; }
 
 }

@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Evenement } from '../model/evenement.model';
-import { EvenementService } from '../services/evenement';
+import { Makeup } from '../model/makeup.model';
+import { MakeupService } from '../services/makeup.service';
 import { SearchFilterPipe } from "../search-filter-pipe";
 
 
@@ -14,24 +14,24 @@ import { SearchFilterPipe } from "../search-filter-pipe";
   styleUrls:[ './rechercheN.css']
 })
 export class RechercheParNom implements  OnInit{
-  nomEvenement!: string;
-  allevenements!: Evenement[];
-  evenements: Evenement[] = []; 
+  nomMakeup!: string;
+  allMakeups!: Makeup[];
+  makeups: Makeup[] = []; 
   searchTerm!: string;
   IdGenre!: number;
 
 
-  constructor(private evenementService: EvenementService) {}
+  constructor(private makeupService: MakeupService) {}
   ngOnInit(): void {
-      this.evenementService.listeEvenements1().subscribe (events => {
+      this.makeupService.listeMakeups1().subscribe (events => {
       console.log(events);
-      this.evenements = events;
+      this.makeups = events;
     })
   }
 
   onKeyUp(filterText: string) {
-    this.evenements = this.allevenements.filter(item =>
-      item.nomEvenement.toLowerCase().includes(filterText));
+    this.makeups = this.allMakeups.filter(item =>
+      item.nomMakeup.toLowerCase().includes(filterText));
   }
     
 }

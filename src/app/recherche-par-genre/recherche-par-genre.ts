@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { Evenement } from '../model/evenement.model';
+import {Makeup} from '../model/makeup.model';
 import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { EvenementService } from '../services/evenement';
-import { Genre } from '../model/genre.model';
+import { MakeupService } from '../services/makeup.service';
+import { Genre } from '../model/makeup-category.model';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -13,29 +13,30 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./recherche.css']
 })
 export class RechercheParGenreComponent implements OnInit {
-  evenements: Evenement [] = [];
+  makeups: Makeup [] = [];
   IdGenre!: number;
   genres:Genre[]=[];
 
-  constructor(private evenementService: EvenementService ) { 
-    this.genres=evenementService.listeGenres();
-    this.evenements = [];
+  constructor(private makeupService: MakeupService ) { 
+    this.genres = makeupService.listeGenres();
+    this.makeups = [];
   } 
 
   onChange(){
     console.log(this.IdGenre);
-    this.evenements=this.evenementService.rechercherParGenre(this.IdGenre);
+    this.makeups = this.makeupService.rechercherParGenre(this.IdGenre);
   }
 
- supprimerEvenement(event: Evenement) { 
-    //console.log(p);
-    let conf = confirm("Etes-vous sûr ?");
+ supprimerMakeup(makeup: Makeup) { 
+    let conf = confirm("Êtes-vous sûr ?");
      if (conf){
-  this.evenementService.supprimerProduit(event); 
-this.evenements=this.evenementService.rechercherParGenre(this.IdGenre);}}
+      this.makeupService.supprimerMakeup(makeup); 
+      this.makeups = this.makeupService.rechercherParGenre(this.IdGenre);
+     }
+ }
 
 ngOnInit(): void {
-  
+
 }
 
 }

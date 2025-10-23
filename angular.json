@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "MesEvenements": {
+    "Makeup": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -61,10 +61,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "MesEvenements:build:production"
+              "buildTarget": "Makeup:build:production"
             },
             "development": {
-              "buildTarget": "MesEvenements:build:development"
+              "buildTarget": "Makeup:build:development"
             }
           },
           "defaultConfiguration": "development"

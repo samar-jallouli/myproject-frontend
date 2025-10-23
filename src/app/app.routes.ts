@@ -1,15 +1,15 @@
 import { Routes } from '@angular/router';
-import { EvenementsComponent } from './evenements/evenements';
-import { AddEvenementComponent } from './add-evenement/add-evenement';
-import { UpdateEvenementComponent } from './update-evenement/update-evenement';
+import { MakeupsComponent } from './makeups/makeups';
+import { AddMakeupComponent } from './add-makeup/add-makeup';
+import { UpdateMakeupComponent } from './update-makeup/update-makeup';
 import { RechercheParGenreComponent } from './recherche-par-genre/recherche-par-genre';
 import { RechercheParNom } from './recherche-par-nom/recherche-par-nom';
 
 export const routes: Routes = [
-    {path: "evenements", component : EvenementsComponent},
-    {path: "add-evenement", component : AddEvenementComponent},
-    {path: "updateEvenement/:id", component: UpdateEvenementComponent},
+    {path: "makeups", component : MakeupsComponent},
+    {path: "add-makeup", component : AddMakeupComponent},
+    {path: "updateMakeup/:id", component: UpdateMakeupComponent},
     {path: "rechercheParGenre", component : RechercheParGenreComponent},
     {path: "rechercheParNom", component : RechercheParNom},
-    {path: "", redirectTo: "evenements", pathMatch: "full"}
+    {path: "", redirectTo: "makeups", pathMatch: "full"}
 ];

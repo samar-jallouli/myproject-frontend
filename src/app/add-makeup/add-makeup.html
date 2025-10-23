@@ -1,0 +1,27 @@
+<div class="container">
+    <div>
+        <h2>Ajouter un Makeup :</h2>
+    </div>
+    <form>
+        <div class="col-sm-2 col-md-2 col-lg-2"> <label>ID Makeup</label> <input type="text"
+                [(ngModel)]="newMakeup.idMakeup" name="idMakeup" class="form-control"> </div>
+
+        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Nom Makeup</label> <input type="text"
+                [(ngModel)]="newMakeup.nomMakeup" name="nomMakeup" class="form-control"></div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2"> <label>Prix</label> <input type="string"
+                [(ngModel)]="newMakeup.prix" name="prix" class="form-control"> </div>
+
+        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Date création</label> <input type="date"
+                [(ngModel)]="newMakeup.dateCreation" name="dateCreation" class="form-control"> </div>
+
+        <div class="col-sm-2 col-md-2 col-lg-2"> <label>Disponibilité Stock</label> <input type="text"
+                [(ngModel)]="newMakeup.disponibiliteStock" name="disponibiliteStock" class="form-control"> </div>
+        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Genre</label> <select class="form-control form-control-lg"
+                id="idCat" name="idCat" [(ngModel)]="newidGenre"> @for(cat of genres; track cat.idGenre){ <option
+                    [value]="cat.idGenre"> {{cat.nomGenre}} </option> } </select> </div>
+
+        <div class="mt-2"> <button type="submit" (click)="addMakeup()" class="btn btn-success">Ajouter</button>
+        </div>
+    </form>
+</div>
