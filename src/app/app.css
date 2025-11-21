@@ -1,0 +1,35 @@
+.navbar {
+    background-color: white !important;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.navbar-nav .nav-link {
+    color: #333;
+}
+
+.dropdown-menu {
+    background-color: white;
+    border: 1px solid rgba(0,0,0,.15);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,.15);
+}
+
+.dropdown-item {
+    color: #333;
+    padding: 0.5rem 1.5rem;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Purple background for username area */
+.navbar-nav .username-area {
+    background-color: #e83e8c;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    color: white;
+}
+
+.nav-link.dropdown-toggle::after {
+    margin-left: 0.5em;
+}

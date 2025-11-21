@@ -1,27 +1,131 @@
 <div class="container">
-    <div>
-        <h2>Ajouter un Makeup :</h2>
+  <div>
+    <h2>Ajouter un Makeup :</h2>
+  </div>
+
+  <form #f="ngForm" (ngSubmit)="addMakeup()">
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>ID Makeup</label>
+      <input
+        type="text"
+        name="idMakeup"
+        [(ngModel)]="newMakeup.idMakeup"
+        #idMakeup="ngModel"
+        class="form-control"
+        required
+        pattern="^[0-9]+$"
+      />
+      <div *ngIf="idMakeup.invalid && (idMakeup.touched || f.submitted)" class="text-danger">
+       <div *ngIf="idMakeup.errors?.['required']">L’ID est obligatoire !</div>
+       <div *ngIf="idMakeup.errors?.['pattern']">L’ID doit être un nombre !</div>
+
+      </div>
     </div>
-    <form>
-        <div class="col-sm-2 col-md-2 col-lg-2"> <label>ID Makeup</label> <input type="text"
-                [(ngModel)]="newMakeup.idMakeup" name="idMakeup" class="form-control"> </div>
 
-        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Nom Makeup</label> <input type="text"
-                [(ngModel)]="newMakeup.nomMakeup" name="nomMakeup" class="form-control"></div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom Makeup</label>
+      <input
+        type="text"
+        name="nomMakeup"
+        [(ngModel)]="newMakeup.nomMakeup"
+        #nomMakeup="ngModel"
+        class="form-control"
+        required
+        minlength="3"
+      />
+      <div *ngIf="nomMakeup.invalid && (nomMakeup.touched || f.submitted)" class="text-danger">
+        <div *ngIf="nomMakeup.errors?.['required']">Le nom est obligatoire !</div>
+        <div *ngIf="nomMakeup.errors?.['minlength']">Le nom doit contenir au moins 3 caractères !</div>
 
-        <div class="col-sm-2 col-md-2 col-lg-2"> <label>Prix</label> <input type="string"
-                [(ngModel)]="newMakeup.prix" name="prix" class="form-control"> </div>
+      </div>
+    </div>
 
-        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Date création</label> <input type="date"
-                [(ngModel)]="newMakeup.dateCreation" name="dateCreation" class="form-control"> </div>
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>Prix</label>
+      <input
+        type="number"
+        name="prix"
+        [(ngModel)]="newMakeup.prix"
+        #prix="ngModel"
+        class="form-control"
+        required
+        min="0"
+      />
+      <div *ngIf="prix.invalid && (prix.touched || f.submitted)" class="text-danger">
+       <div *ngIf="prix.errors?.['required']">Le prix est obligatoire !</div>
+       <div *ngIf="prix.errors?.['min']">Le prix doit être positif !</div>
 
-        <div class="col-sm-2 col-md-2 col-lg-2"> <label>Disponibilité Stock</label> <input type="text"
-                [(ngModel)]="newMakeup.disponibiliteStock" name="disponibiliteStock" class="form-control"> </div>
-        <div class="col-sm-4 col-md-4 col-lg-4"> <label>Genre</label> <select class="form-control form-control-lg"
-                id="idCat" name="idCat" [(ngModel)]="newidGenre"> @for(cat of genres; track cat.idGenre){ <option
-                    [value]="cat.idGenre"> {{cat.nomGenre}} </option> } </select> </div>
+      </div>
+    </div>
 
-        <div class="mt-2"> <button type="submit" (click)="addMakeup()" class="btn btn-success">Ajouter</button>
-        </div>
-    </form>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Date création</label>
+      <input
+        type="date"
+        name="dateCreation"
+        [(ngModel)]="newMakeup.dateCreation"
+        #dateCreation="ngModel"
+        class="form-control"
+        required
+      />
+      <div *ngIf="dateCreation.invalid && (dateCreation.touched || f.submitted)" class="text-danger">
+      <div *ngIf="dateCreation.errors?.['required']">La date est obligatoire !</div>
+      </div>
+    </div>
+
+   
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>Disponibilité Stock</label>
+      <input
+        type="text"
+        name="disponibiliteStock"
+        [(ngModel)]="newMakeup.disponibiliteStock"
+        #dispo="ngModel"
+        class="form-control"
+        required
+      />
+      <div *ngIf="dispo.invalid && (dispo.touched || f.submitted)" class="text-danger">
+        <div *ngIf="dispo.errors?.['required']">La disponibilité est obligatoire !</div>
+      </div>
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Genre</label>
+      <select
+        class="form-control form-control-lg"
+        name="idCat"
+        [(ngModel)]="newidGenre"
+        #idCat="ngModel"
+        required
+      >
+        <option *ngFor="let cat of genres" [value]="cat.idGenre">{{ cat.nomGenre }}</option>
+      </select>
+      <div *ngIf="idCat.invalid && (idCat.touched || f.submitted)" class="text-danger">
+        <div *ngIf="idCat.errors?.['required']">Le genre est obligatoire !</div>
+      </div>
+    </div>
+
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Email</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="newMakeup.email"
+        #email="ngModel"
+        class="form-control"
+        required
+        email
+      />
+      <div *ngIf="email.invalid && (email.touched || f.submitted)" class="text-danger">
+        <div *ngIf="email.errors?.['required']">L’email est obligatoire !</div>
+        <div *ngIf="email.errors?.['email']">L’email n’est pas valide !</div>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button type="submit" class="btn btn-success" [disabled]="f.invalid">
+        Ajouter
+      </button>
+    </div>
+  </form>
 </div>

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Makeup } from '../model/makeup.model';
 import { MakeupService } from '../services/makeup.service';
 import { RouterLink } from '@angular/router';
+import { Auth } from '../services/auth';
 
 @Component({
   selector: 'app-makeups',
@@ -16,13 +17,15 @@ export class MakeupsComponent implements OnInit {
   makeups : Makeup []=[]; 
 
 
-  constructor(private makeupService: MakeupService )
-   { this.makeups = makeupService.listeMakeups(); }
+  constructor(private MakeupService: MakeupService,
+    public auth: Auth
+   )
+   { this.makeups = MakeupService.listeMakeups(); }
 
       supprimerMakeup(makeup: Makeup) { 
-    let conf = confirm("Êtes-vous sûr de vouloir supprimer ce maquillage ?");
+    let conf = confirm("Êtes-vous sûr de supprimer ce maquillage ?");
      if (conf)
-     this.makeupService.supprimerMakeup(makeup); }
+     this.MakeupService.supprimerMakeup(makeup); }
 
 
 

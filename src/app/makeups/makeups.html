@@ -24,7 +24,11 @@
                         <td>{{makeup.disponibiliteStock}}</td>
                         <td>{{makeup.Genre.nomGenre}}</td>
                         <td><a class="btn btn-danger" (click)="supprimerMakeup(makeup)">Supprimer</a></td>
-                        <td><a class="btn btn-success" [routerLink]="['/updateMakeup',makeup.idMakeup]">Modifier</a></td>
+                        <td><a class="btn btn-success" [routerLink]="['/updateMakeup',makeup.idMakeup]">Modifier</a>
+                        </td>
+                        @if(auth.isAdmin()) {
+                        <td><a class="btn btn-danger" (click)="supprimerMakeup(makeup)">Supprimer</a></td>
+                        <td><a class="btn btn-success" [routerLink]="['/updateMakeup',makeup.idMakeup]">Modifier</a></td>}
                     </tr>
                 </tbody> }
                 @empty { <h1>Aucun maquillage trouvé !</h1> }

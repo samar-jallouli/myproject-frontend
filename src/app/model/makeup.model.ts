@@ -7,4 +7,5 @@ export class Makeup {
   dateCreation!: Date;
   disponibiliteStock!: string;
   Genre!: Genre;
+  email!:string
 }
