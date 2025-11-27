@@ -1,0 +1,81 @@
+/* Container principal */
+.container {
+  margin: 20px auto;
+  max-width: 900px;
+  padding: 0 10px;
+}
+
+app-update-genre form {
+  background-color: #f8f9fa;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+app-update-genre form:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+app-update-genre label {
+  font-weight: 600;
+  display: block;
+  margin-top: 12px;
+  color: #333;
+}
+
+app-update-genre input {
+  margin-bottom: 12px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Tableau */
+table.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  /* arrondis appliqués */
+}
+
+table.table th,
+table.table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+
+table.table th {
+  background-color: #343a40;
+  color: #fff;
+  font-weight: 600;
+}
+
+table.table tr {
+  transition: background-color 0.2s ease-in-out;
+}
+
+table.table tr:hover {
+  background-color: #f3f3f3;
+}
+
+/* Bouton Editer */
+button.btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+  color: white;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button.btn-success:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+  cursor: pointer;
+  transform: scale(1.03);
+}

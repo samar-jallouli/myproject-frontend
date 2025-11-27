@@ -8,18 +8,17 @@ import { Register } from './register/register';
 import { Login } from './login/login';
 import { Forbidden } from './services/forbidden/forbidden';
 import { makeupGuard } from './makeup-guard';
-
-
+import { ListeGenresComponent } from './liste-genres/liste-genres'; // FIX: Use correct component name
 
 export const routes: Routes = [
-    {path: "makeups", component : MakeupsComponent},
-    {path: "add-makeup", component : AddMakeupComponent},
-    {path: "updateMakeup/:id", component: UpdateMakeupComponent},
-    {path: "rechercheParGenre", component : RechercheParGenreComponent},
-    {path: "rechercheParNom", component : RechercheParNom},
-    {path: 'app-forbidden', component: Forbidden},
-    {path:'register', component:Register},
-    {path:"login", component: Login},
-    {path: "add-makeup", component: AddMakeupComponent, canActivate: [makeupGuard]},
-    {path: "", redirectTo: "makeups", pathMatch: "full"}
+  { path: "makeups", component: MakeupsComponent },
+  { path: "add-makeup", component: AddMakeupComponent, canActivate: [makeupGuard] },
+  { path: "update-makeup/:id", component: UpdateMakeupComponent, canActivate: [makeupGuard] },
+  { path: "liste-genres", component: ListeGenresComponent }, // FIX: Use correct component name
+  { path: "recherche-par-genre", component: RechercheParGenreComponent },
+  { path: "recherche-par-nom", component: RechercheParNom },
+  { path: "register", component: Register },
+  { path: "login", component: Login },
+  { path: "app-forbidden", component: Forbidden },
+  { path: "", redirectTo: "makeups", pathMatch: "full" }
 ];

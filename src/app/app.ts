@@ -13,8 +13,8 @@ import { Auth } from './services/auth';
 })
 
 export class App {
-  protected readonly title = signal('MesEvenements');
-  constructor(public auth: Auth,private router:Router) { }
+  protected readonly title = signal('Gestion des maquillages');
+  constructor(public authService: Auth, private router: Router) {}
   
 ngOnInit () {
 let isloggedin: string;
@@ -24,12 +24,12 @@ loggedUser = localStorage.getItem('loggedUser') !;
 if (isloggedin!="true" || !loggedUser)
 this.router.navigate(['/login']);
 else
-this.auth.setLoggedUserFromLocalStorage(loggedUser);
+this.authService.setLoggedUserFromLocalStorage(loggedUser);
 }
 
 
   onLogout() {
-    this.auth.logout();
+    this.authService.logout();
   }
 
 }

@@ -1,38 +1,60 @@
-<div class="container">
-    <div class="card shadow mb-4">
-        <div class="card-body">
-            <table>
-                @if(makeups.length>0){
-                <tr>
-                    <th>N:</th>
-                    <th>Id</th>
-                    <th>Nom</th>
-                    <th>Prix</th>
-                    <th>Date de Création</th>
-                    <th>Disponibilité</th>
-                    <th>Genre</th>
-                </tr>
-                }
-                @for (makeup of makeups; track makeup.idMakeup ;let index=$index) {
-                <tbody>
-                    <tr>
-                        <td>{{$index+1}}</td>
-                        <td>{{makeup.idMakeup}}</td>
-                        <td>{{makeup.nomMakeup}}</td>
-                        <td>{{makeup.prix}}</td>
-                        <td>{{makeup.dateCreation | date:'dd/MM/yyyy'}}</td>
-                        <td>{{makeup.disponibiliteStock}}</td>
-                        <td>{{makeup.Genre.nomGenre}}</td>
-                        <td><a class="btn btn-danger" (click)="supprimerMakeup(makeup)">Supprimer</a></td>
-                        <td><a class="btn btn-success" [routerLink]="['/updateMakeup',makeup.idMakeup]">Modifier</a>
-                        </td>
-                        @if(auth.isAdmin()) {
-                        <td><a class="btn btn-danger" (click)="supprimerMakeup(makeup)">Supprimer</a></td>
-                        <td><a class="btn btn-success" [routerLink]="['/updateMakeup',makeup.idMakeup]">Modifier</a></td>}
-                    </tr>
-                </tbody> }
-                @empty { <h1>Aucun maquillage trouvé !</h1> }
-            </table>
-        </div>
+<div class="container mt-4">
+  <!-- Main Header like the reference image -->
+  <div class="main-header text-center mb-4">
+    <h1 class="display-4 text-primary">Notre Catalogue</h1>
+    <h2 class="text-secondary">Makeup</h2>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Gestion des Maquillages</h4>
     </div>
+    <div class="card-body">
+      <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+          <tr>
+            <th>N°</th>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Date de Création</th>
+            <th>Disponibilité</th>
+            <th>Genre</th>
+            <th *ngIf="auth.isAdmin()">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (makeup of makeups; track makeup.idMakeup; let index = $index) {
+          <tr>
+            <td>{{index + 1}}</td>
+            <td>{{makeup.idMakeup}}</td>
+            <td>{{makeup.nomMakeup}}</td>
+            <td>{{makeup.prix}} €</td>
+            <td>{{makeup.dateCreation | date:'dd/MM/yyyy'}}</td>
+            <td>
+              <span [class]="getStatusClass(makeup.disponibiliteStock)">
+                {{makeup.disponibiliteStock}}
+              </span>
+            </td>
+            <td>{{makeup.Genre.nomGenre}}</td>
+            @if(auth.isAdmin()) {
+            <td>
+              <button class="btn btn-danger btn-sm me-1" (click)="supprimerMakeup(makeup)">
+                Supprimer
+              </button>
+              <a class="btn btn-success btn-sm" [routerLink]="['/update-makeup', makeup.idMakeup]">
+                Modifier
+              </a>
+            </td>
+            }
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="8" class="text-center text-muted">Aucun maquillage trouvé !</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
 </div>

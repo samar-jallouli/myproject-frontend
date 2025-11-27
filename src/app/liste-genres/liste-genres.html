@@ -1,0 +1,55 @@
+<div class="container mt-4">
+  <!-- Main Header -->
+  <div class="main-header text-center mb-4">
+    <h1 class="display-4 text-primary">Notre Catalogue</h1>
+    <h2 class="text-secondary">Gestion des Genres</h2>
+  </div>
+
+  <div class="card shadow mb-4">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">Gestion des Genres</h4>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <!-- Update Genre Form - Left Side -->
+        <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+          <div class="form-section p-3 border rounded bg-light">
+            <h5>{{ ajout ? 'Ajouter un Genre' : 'Modifier le Genre' }}</h5>
+            <app-update-genre
+              [genre]="updatedGenre"
+              (genreUpdated)="genreUpdated($event)"
+              [ajout]="ajout">
+            </app-update-genre>
+          </div>
+        </div>
+
+        <!-- Genres Table - Right Side -->
+        <div class="col-sm-8 col-md-8 col-lg-8">
+          <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+              <tr>
+                <th>ID</th>
+                <th>Nom Genre</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let g of genres; trackBy: trackByGenreId">
+                <td>{{ g.idGenre }}</td>
+                <td>{{ g.nomGenre }}</td>
+                <td>
+                  <button class="btn btn-success btn-sm" (click)="updateGenre(g)">
+                    Editer
+                  </button>
+                </td>
+              </tr>
+              <tr *ngIf="genres.length === 0">
+                <td colspan="3" class="text-center text-muted">Aucun genre trouvé</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

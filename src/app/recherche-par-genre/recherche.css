@@ -11,14 +11,14 @@ label {
 
 select.form-control-lg {
   border-radius: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid #e489be;
   padding: 8px;
   font-size: 16px;
 }
 
 .card {
   border-radius: 12px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2px 6px rgba(12, 12, 14, 0.15);
 }
 
 .card-body {
@@ -34,5 +34,5 @@ table {
 th, td {
   text-align: center;
   padding: 10px;
-  border: 1px solid #ddd;
+  border: 1px solid #ddd6d6;
 }

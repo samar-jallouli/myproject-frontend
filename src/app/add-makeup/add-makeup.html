@@ -1,131 +1,102 @@
-<div class="container">
-  <div>
-    <h2>Ajouter un Makeup :</h2>
-  </div>
-
-  <form #f="ngForm" (ngSubmit)="addMakeup()">
-    <div class="col-sm-2 col-md-2 col-lg-2">
-      <label>ID Makeup</label>
-      <input
-        type="text"
-        name="idMakeup"
-        [(ngModel)]="newMakeup.idMakeup"
-        #idMakeup="ngModel"
-        class="form-control"
-        required
-        pattern="^[0-9]+$"
-      />
-      <div *ngIf="idMakeup.invalid && (idMakeup.touched || f.submitted)" class="text-danger">
-       <div *ngIf="idMakeup.errors?.['required']">L’ID est obligatoire !</div>
-       <div *ngIf="idMakeup.errors?.['pattern']">L’ID doit être un nombre !</div>
-
+<div class="container mt-2">
+  <div
+    class="d-flex justify-content-center align-items-center vh-100"
+    style="background-color: #ffe6f2"
+  >
+    <div class="p-4 border rounded shadow-sm bg-white" style="width: 450px; border-color: #ff80bf">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold" style="color: #b26ce0">Ajouter un maquillage :</h2>
       </div>
-    </div>
 
-    <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Nom Makeup</label>
-      <input
-        type="text"
-        name="nomMakeup"
-        [(ngModel)]="newMakeup.nomMakeup"
-        #nomMakeup="ngModel"
-        class="form-control"
-        required
-        minlength="3"
-      />
-      <div *ngIf="nomMakeup.invalid && (nomMakeup.touched || f.submitted)" class="text-danger">
-        <div *ngIf="nomMakeup.errors?.['required']">Le nom est obligatoire !</div>
-        <div *ngIf="nomMakeup.errors?.['minlength']">Le nom doit contenir au moins 3 caractères !</div>
-
-      </div>
-    </div>
-
-    <div class="col-sm-2 col-md-2 col-lg-2">
-      <label>Prix</label>
-      <input
-        type="number"
-        name="prix"
-        [(ngModel)]="newMakeup.prix"
-        #prix="ngModel"
-        class="form-control"
-        required
-        min="0"
-      />
-      <div *ngIf="prix.invalid && (prix.touched || f.submitted)" class="text-danger">
-       <div *ngIf="prix.errors?.['required']">Le prix est obligatoire !</div>
-       <div *ngIf="prix.errors?.['min']">Le prix doit être positif !</div>
-
-      </div>
-    </div>
-
-    <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Date création</label>
-      <input
-        type="date"
-        name="dateCreation"
-        [(ngModel)]="newMakeup.dateCreation"
-        #dateCreation="ngModel"
-        class="form-control"
-        required
-      />
-      <div *ngIf="dateCreation.invalid && (dateCreation.touched || f.submitted)" class="text-danger">
-      <div *ngIf="dateCreation.errors?.['required']">La date est obligatoire !</div>
-      </div>
-    </div>
-
-   
-    <div class="col-sm-2 col-md-2 col-lg-2">
-      <label>Disponibilité Stock</label>
-      <input
-        type="text"
-        name="disponibiliteStock"
-        [(ngModel)]="newMakeup.disponibiliteStock"
-        #dispo="ngModel"
-        class="form-control"
-        required
-      />
-      <div *ngIf="dispo.invalid && (dispo.touched || f.submitted)" class="text-danger">
-        <div *ngIf="dispo.errors?.['required']">La disponibilité est obligatoire !</div>
-      </div>
-    </div>
-
-    <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Genre</label>
-      <select
-        class="form-control form-control-lg"
-        name="idCat"
-        [(ngModel)]="newidGenre"
-        #idCat="ngModel"
-        required
+      <form
+        [formGroup]="myForm"
+        (ngSubmit)="addMakeup()"
+        class="mx-auto p-4 border rounded shadow-sm bg-light"
+        style="max-width: 500px"
       >
-        <option *ngFor="let cat of genres" [value]="cat.idGenre">{{ cat.nomGenre }}</option>
-      </select>
-      <div *ngIf="idCat.invalid && (idCat.touched || f.submitted)" class="text-danger">
-        <div *ngIf="idCat.errors?.['required']">Le genre est obligatoire !</div>
-      </div>
-    </div>
+        <!-- ID Makeup -->
+        <div class="mb-3">
+          <label class="form-label">ID Makeup</label>
+          <input type="text" formControlName="idMakeup" class="form-control" />
+          <div *ngIf="myForm.get('idMakeup')?.touched && myForm.get('idMakeup')?.hasError('required')" class="text-danger">
+            L’ID est obligatoire !
+          </div>
+          <div *ngIf="myForm.get('idMakeup')?.hasError('pattern')" class="text-danger">
+            L’ID doit être un nombre !
+          </div>
+        </div>
 
-    <div class="col-sm-4 col-md-4 col-lg-4">
-      <label>Email</label>
-      <input
-        type="email"
-        name="email"
-        [(ngModel)]="newMakeup.email"
-        #email="ngModel"
-        class="form-control"
-        required
-        email
-      />
-      <div *ngIf="email.invalid && (email.touched || f.submitted)" class="text-danger">
-        <div *ngIf="email.errors?.['required']">L’email est obligatoire !</div>
-        <div *ngIf="email.errors?.['email']">L’email n’est pas valide !</div>
-      </div>
-    </div>
+        <!-- Nom Makeup -->
+        <div class="mb-3">
+          <label class="form-label">Nom Makeup</label>
+          <input type="text" formControlName="nomMakeup" class="form-control" />
+          <div *ngIf="myForm.get('nomMakeup')?.touched && myForm.get('nomMakeup')?.hasError('required')" class="text-danger">
+            Le nom est obligatoire !
+          </div>
+          <div *ngIf="myForm.get('nomMakeup')?.hasError('minlength')" class="text-danger">
+            Le nom doit contenir au moins 3 caractères !
+          </div>
+        </div>
 
-    <div class="mt-3">
-      <button type="submit" class="btn btn-success" [disabled]="f.invalid">
-        Ajouter
-      </button>
+        <!-- Prix -->
+        <div class="mb-3">
+          <label class="form-label">Prix</label>
+          <input type="number" formControlName="prix" class="form-control" />
+          <div *ngIf="myForm.get('prix')?.touched && myForm.get('prix')?.hasError('required')" class="text-danger">
+            Le prix est obligatoire !
+          </div>
+          <div *ngIf="myForm.get('prix')?.hasError('min')" class="text-danger">
+            Le prix doit être positif !
+          </div>
+        </div>
+
+        <!-- Date Creation -->
+        <div class="mb-3">
+          <label class="form-label">Date de création</label>
+          <input type="date" formControlName="dateCreation" class="form-control" />
+          <div *ngIf="myForm.get('dateCreation')?.touched && myForm.get('dateCreation')?.hasError('required')" class="text-danger">
+            La date est obligatoire !
+          </div>
+        </div>
+
+        <!-- Disponibilité Stock -->
+        <div class="mb-3">
+          <label class="form-label">Disponibilité Stock</label>
+          <input type="text" formControlName="disponibiliteStock" class="form-control" />
+          <div *ngIf="myForm.get('disponibiliteStock')?.touched && myForm.get('disponibiliteStock')?.hasError('required')" class="text-danger">
+            La disponibilité est obligatoire !
+          </div>
+        </div>
+
+        <!-- Genre -->
+        <div class="mb-3">
+          <label class="form-label">Genre</label>
+          <select formControlName="idGenre" class="form-control">
+            <option value="">-- Choisir un genre --</option>
+            <option *ngFor="let g of genres" [value]="g.idGenre">{{ g.nomGenre }}</option>
+          </select>
+          <div *ngIf="myForm.get('idGenre')?.touched && myForm.get('idGenre')?.hasError('required')" class="text-danger">
+            Le genre est obligatoire !
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" formControlName="email" class="form-control" />
+          <div *ngIf="myForm.get('email')?.touched && myForm.get('email')?.hasError('required')" class="text-danger">
+            L’email est obligatoire !
+          </div>
+          <div *ngIf="myForm.get('email')?.hasError('email')" class="text-danger">
+            L’email n’est pas valide !
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="mt-4 text-center">
+          <button type="submit" class="btn btn-success" [disabled]="myForm.invalid">Ajouter</button>
+        </div>
+      </form>
     </div>
-  </form>
+  </div>
 </div>

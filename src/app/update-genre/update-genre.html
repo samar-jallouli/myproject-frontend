@@ -1,0 +1,30 @@
+<form>
+  <!-- ID Field - Hidden in edit mode like reference -->
+  <div [hidden]="!ajout" class="mb-3">
+    <label class="form-label fw-bold">ID Genre</label>
+    <input type="number"
+           [(ngModel)]="localGenre.idGenre"
+           name="idGenre"
+           class="form-control"
+           placeholder="0">
+  </div>
+
+  <!-- Name Field -->
+  <div class="mb-3">
+    <label class="form-label fw-bold">Nom Genre</label>
+    <input type="text"
+           [(ngModel)]="localGenre.nomGenre"
+           name="nomGenre"
+           class="form-control"
+           placeholder="Nom du genre...">
+  </div>
+
+  <!-- Submit Button -->
+  <div class="d-grid">
+    <button class="btn btn-success"
+            [disabled]="!localGenre.nomGenre || (ajout && !localGenre.idGenre)"
+            (click)="saveGenre()">
+      {{ ajout ? 'Ajouter' : 'Modifier' }}
+    </button>
+  </div>
+</form>
